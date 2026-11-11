@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HyperTerminal</title>
+<link rel="stylesheet" href="style.css">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <filter id="glR" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter>
+  <filter id="glG" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter>
+  <filter id="glB" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"/></filter>
+ </defs>
+</svg>
+<div id="stage"><div id="frame">
+ <header id="top" class="row">
+  <div id="logo" role="img" aria-label="HyperTerminal"></div>
+  <nav id="tabs"><button class="tab on" data-tab="net" aria-label="NET"></button><button class="tab" data-tab="apps" aria-label="APPS"></button></nav>
+  <div id="clock"><small id="date"></small><b id="time"></b></div>
+ </header>
+ <div id="bar" class="row">
+  <button class="nb" id="back" title="Back">←</button>
+  <button class="nb" id="fwd" title="Forward">→</button>
+  <button class="nb" id="ref" title="Reload">↻</button>
+  <div id="url"><span id="urltxt"></span><small>POWERED BY <b>NETGUARD</b></small></div>
+  <button id="menu" title="Menu"></button>
+ </div>
+ <main id="main">
+  <div id="toolbar">
+   <button id="crumb">HYPERNETWORK</button>
+   <button id="sort" aria-pressed="false">A–Z</button>
+   <button id="filter" aria-pressed="false" title="Show pinned only"></button>
+  </div>
+  <div id="view"></div>
+  <div id="radiobar" class="r2-bar" style="display:none"></div>
+ </main>
+ <div id="headerbg"></div>
+ <div id="framebg"></div>
+ <div id="radiobg"></div>
+ <div id="glitch"><div class="gch r"></div><div class="gch g"></div><div class="gch b"></div></div>
+ <div id="scanwrap"><div id="scan"></div></div>
+ <div id="overlay" style="display:none">
+  <div class="ov-box">
+   <div class="ov-title" id="ovTitle"></div>
+   <div class="ov-msg" id="ovMsg"></div>
+   <input id="ovInput" type="text" autocomplete="off">
+   <div class="ov-btns" id="ovBtns"></div>
+  </div>
+ </div>
+</div></div>
+
+<script src="tracks.js" onerror="this.remove()"></script>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/player-core.js"></script>
+<script src="js/player-fx.js"></script>
+<script src="js/volume.js"></script>
+<script src="js/player-ui.js"></script>
+<script src="js/player-local.js"></script>
+<script src="js/bridge.js"></script>
+<script src="js/sfx.js"></script>
+<script src="js/ui-effects.js"></script>
+<script src="js/player-local-ui.js"></script>
+<script src="js/view.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/transitions.js"></script>
+<script src="js/events.js"></script>
+<script src="js/boot.js"></script>

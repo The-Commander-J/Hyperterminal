@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "Hyperterminal",
+  "groups": {},
+  "hotkeys": {
+    "openTerminal": { "label": "Open Hyperterminal", "default": "F6" }
+  }
+}
