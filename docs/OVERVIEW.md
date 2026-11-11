@@ -30,7 +30,7 @@ UI-Sounds in `audio/`: terminal_open, terminal_close, click, page_open, app_open
 ## Plugin (examples/HyperterminalCompanion im osf-ui-Repo)
 Dateien: xmake.lua, src/main.cpp, src/HotkeyConsumer.h/.cpp, data/SFSE/Plugins/OSF/Settings/schemas/hyperterminal.json.
 - Hotkey "openTerminal" (F6) → RequestMenu("hyperterminal/panel") mit Retry nach 400 ms.
-- Endpunkte: `hyperterminal.music.list` (Scan echter Ordner + VFS, kopiert Dateien in den OSF-UI-Cache), `hyperterminal.music.open` (Explorer), `hyperterminal.starcade.open` (RequestMenu auf Starcade-View, probiert mehrere IDs, Log beachten).
+- Endpunkte: `hyperterminal.music.list` (Scan echter Ordner + VFS, kopiert Dateien in den OSF-UI-Cache), `hyperterminal.music.open` (Explorer), `hyperterminal.starcade.open` (RequestMenu auf Starcade-View, View-ID `starcade.arcade/launcher`, im Log bestätigt).
 - Ereignisse an die Seite: `hyperterminal.shown` / `hyperterminal.hidden`.
 - Build: `xmake f -P examples/HyperterminalCompanion -y -m releasedbg`, `xmake build -P examples/HyperterminalCompanion -y`, `xmake install -P examples/HyperterminalCompanion -o out/HyperterminalCompanion -y "Hyperterminal Companion"` (DLL: HyperterminalCompanion.dll).
 
@@ -40,9 +40,9 @@ Dateien: xmake.lua, src/main.cpp, src/HotkeyConsumer.h/.cpp, data/SFSE/Plugins/O
 - Effekt nur für lokale Dateien (Web Audio, Radio-Streams cross-origin nicht möglich).
 - localStorage-Schlüssel: hyperterminal.local.v1 (Alben, Reihenfolge, hidden, auto), hyperterminal.volume.v1, hyperterminal.fx.v1.
 - Entfernte Dateien kommen nur über "RESTORE REMOVED" zurück.
-- Starcade OS (Nexus 17729): View-Ordner `starcade.arcade/launcher`, Hotkey F9, braucht x2357starcade.esm; View-ID noch nicht endgültig bestätigt.
+- Starcade OS (Nexus 17729): View-Ordner `starcade.arcade/launcher`, Hotkey F9, braucht x2357starcade.esm; View-ID bestätigt. Starcade-Oberfläche selbst blendet nicht ein (fremder Mod) – der Übergang kaschiert das Aufploppen mit einem Schluss-Blitz.
 
 ## Offen
-- Starcade-Übergang (Länge/Zeitpunkt: N, STEP, CALL in uiMorph) abstimmen.
+- Starcade-Übergang: Schluss-Blitz + späterer Aufruf (CALL=0.8) im Spiel testen; Feinabstimmung über N, STEP, CALL in uiMorph (web/js/navigation.js).
 - Große Musikbibliotheken: Kopieren nur bei Bedarf; Verknüpfungen/Junctions ungetestet.
 - Ungetestet im Spiel: Esc-Schließen mit Glitch, Klick-Unterdrückung bei Apps, FX-Überblendung.

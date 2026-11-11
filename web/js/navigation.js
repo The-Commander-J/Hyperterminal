@@ -4,7 +4,7 @@
 let morphBusy=false;
 function uiMorph(startApp,finish){
  const fr=$("#frame"); uiGlitchT.forEach(clearTimeout); uiGlitchT=[];
- const N=16, STEP=45, CALL=Math.round(N*.55);
+ const N=16, STEP=45, CALL=Math.round(N*.8);  // Starcade wird erst spät angefordert: es erscheint, wenn unser Terminal schon fast aufgelöst ist
  for(let i=0;i<=N;i++){
   uiGlitchT.push(setTimeout(()=>{
    if(i===N){ fr.style.transform=""; fr.style.filter=""; fr.style.clipPath=""; fr.style.opacity="0"; finish(); return; }
@@ -19,6 +19,7 @@ function uiMorph(startApp,finish){
     fr.style.clipPath=`polygon(0 0,100% 0,100% ${t.toFixed(0)}%,0 ${t.toFixed(0)}%,0 ${(t+h).toFixed(0)}%,100% ${(t+h).toFixed(0)}%,100% 100%,0 100%)`;
    } else fr.style.clipPath="";
    fr.style.opacity=String(Math.random()<p*.5?.12:Math.max(.2,1-p*.7));
+   if(i>=N-3){ fr.style.filter=`brightness(${(2.4+i-(N-3)).toFixed(1)}) saturate(.6) `+fr.style.filter; fr.style.opacity="1"; }  // Schluss-Blitz: überdeckt das Aufploppen von Starcade
   },i*STEP));
  }
 }

@@ -278,9 +278,7 @@ namespace HyperterminalCompanion
     void Consumer::OnStarcadeOpen(const OSFUI::API::Request& request, void* user) noexcept
     {
         auto& self = *static_cast<Consumer*>(user);
-        static constexpr const char* kCandidates[] = {
-            "starcade.arcade/launcher", "starcade.arcade/arcade", "starcade.arcade/starcade", "starcade.arcade/main", "starcade.arcade/index"
-        };
+        static constexpr const char* kCandidates[] = { "starcade.arcade/launcher" };  // bestätigt im Log
         try {
             for (const char* id : kCandidates) {
                 const bool queued = self.m_views.RequestMenu(id, true);
