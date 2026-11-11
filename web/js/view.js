@@ -33,7 +33,7 @@ function buildGrid(list,prefix){
 function render(){
  localSave();
  const u=hist[pos], v=$("#view"), list=tab==="apps"?APPS:SITES, s=list.find(x=>x[1]===u);
- $("#urltxt").innerHTML="SSHN://<b>"+(u||(tab==="apps"?"APPS":"SFRADIO.NET")).toUpperCase()+"</b>";
+ $("#urltxt").innerHTML="SSHN://<b>"+(u||(tab==="apps"?"APPS":"HYPERNET.HUB")).toUpperCase()+"</b>";
  $("#sort").style.display=tab==="apps"?"none":"";
  $("#filter").style.display=tab==="apps"?"none":"";
  $("#toolbar").style.top="20px";
