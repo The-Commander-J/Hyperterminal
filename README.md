@@ -7,3 +7,4 @@ HyperTerminal-Overlay für Starfield (HTML/CSS/JS auf OSF UI) mit eigenem SFSE-P
 - `docs/OVERVIEW.md` – Architektur, Entscheidungen, Build-Schritte
 
 Die Kachel- und UI-Grafiken liegen in `web/img/` (Namenskonvention siehe docs/OVERVIEW.md).
+Soundeffekte liegen in `web/audio/`.
